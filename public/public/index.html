@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stylia — Probador virtual con IA de alto impacto. Sube tu foto, elige prendas del perchero digital o sube tu propia ropa.">
+  <title>Stylia | AI Fitting Room & Virtual Try-On</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Stylia inicio">
+      <span class="brand-badge">✦</span>
+      <span><b>Stylia</b><small>AI FITTING ROOM</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    <nav id="nav">
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="#probador">Probador IA</a>
+      <a href="#catalogo">Colecciones</a>
+      <a href="#como-funciona">Tecnología</a>
+    </nav>
+    <a class="nav-cta" href="#probador">Entrar al Fitting Room <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse-dot"></span> AI FITTING ROOM · V2.0</span>
+        <h1>Rule Your Style.<br><span class="gradient-text">Try Before You Wear.</span></h1>
+        <p>Experimenta una cabina de prueba virtual de última generación. Sube tu foto o usa tu cámara, selecciona prendas del perchero interactivo o sube tu propia ropa para visualizar el calce con IA.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#probador">Abrir Fitting Room <span>→</span></a>
+          <a class="button ghost" href="#como-funciona">Ver flujo IA</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-pill"><b>01</b><span>Foto o Cámara</span></div>
+          <div class="metric-pill"><b>02</b><span>Perchero + Tu Ropa</span></div>
+          <div class="metric-pill"><b>03</b><span>Render IA Instantáneo</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="glass-card hero-showcase">
+          <div class="showcase-header">
+            <span class="badge-live">● AI READY</span>
+            <span class="mono-tag">TRY-ON ENGINE</span>
+          </div>
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85" alt="Modelo editorial Stylia">
+          </div>
+          <div class="showcase-footer">
+            <div>
+              <b>Editorial Fit Preview</b>
+              <small>Silueta + Textura adaptativa</small>
+            </div>
+            <span class="pill-accent">✦ 300 DPI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI FITTING ROOM WORKSPACE -->
+    <section class="section fitting-room-section" id="probador">
+      <div class="section-heading">
+        <span class="eyebrow">INTERACTIVE STUDIO</span>
+        <h2>AI Fitting <span class="gradient-text">Room</span></h2>
+        <p>Coloca tu fotografía en el lienzo central y combina prendas del perchero o sube una foto de tu ropa.</p>
+      </div>
+
+      <div class="studio-shell">
+        <!-- Barra superior del estudio -->
+        <div class="studio-topbar">
+          <div class="studio-title-group">
+            <span class="studio-status-dot"></span>
+            <strong>Stylia Studio</strong>
+            <span class="studio-divider">/</span>
+            <span class="studio-subtitle">Cabina de Prueba Híbrida</span>
+          </div>
+          <div class="studio-mode-switch" id="sourceTabs">
+            <button type="button" class="mode-pill active" data-mode="upload" id="tabUpload">↑ Subir mi foto</button>
+            <button type="button" class="mode-pill" data-mode="camera" id="tabCamera">📷 Cámara en vivo</button>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <!-- COLUMNA IZQUIERDA + INFERIOR: ESCENARIO CENTRAL + PERCHERO (ON A HANGER) -->
+          <div class="studio-main-stage">
+            <div class="canvas-stage-wrapper">
+              <!-- Controles flotantes del lienzo -->
+              <div class="stage-floating-tools">
+                <button type="button" class="tool-chip active" id="viewInputBtn" title="Ver tu foto base">👤 Mi Foto</button>
+                <button type="button" class="tool-chip" id="viewResultBtn" disabled title="Ver resultado IA">✦ Resultado IA</button>
+                <button type="button" class="tool-chip danger hidden" id="retakePhotoBtn" title="Cambiar fotografía">↻ Cambiar foto</button>
+              </div>
+
+              <!-- MODO A: Subir Foto (Prioritario para equipos sin cámara) -->
+              <div id="uploadModeWrap" class="stage-drop-area">
+                <label class="upload-zone" for="personInput" id="uploadZone">
+                  <div class="upload-orbit">
+                    <span class="upload-symbol">↑</span>
+                  </div>
+                  <b>Coloca tu fotografía aquí</b>
+                  <span>Arrastra tu foto de cuerpo completo o haz clic para seleccionarla</span>
+                  <small>JPG, PNG o WEBP · Máx. 8 MB · Recomendado: buena iluminación y fondo limpio</small>
+                  <input type="file" id="personInput" accept="image/png,image/jpeg,image/webp">
+                </label>
+              </div>
+
+              <!-- MODO B: Cámara en vivo -->
+              <div id="cameraModeWrap" class="stage-drop-area hidden">
+                <div class="camera-start-box" id="cameraStartBox">
+                  <div class="upload-orbit">📷</div>
+                  <b>Activar sensor de cámara</b>
+                  <span>Ubícate frente a la cámara de cuerpo completo</span>
+                  <button type="button" class="button primary" id="startCameraBtn">Encender cámara</button>
+                  <button type="button" class="fallback-link-btn" id="switchToUploadLink">¿Sin cámara? Subir foto desde archivo</button>
+                </div>
+
+                <div class="camera-stage hidden" id="cameraStage">
+                  <video id="cameraVideo" autoplay playsinline muted></video>
+                  <div class="body-sensor-overlay" id="sensorOverlay">
+                    <svg viewBox="0 0 200 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="100" cy="42" r="24" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5"/>
+                      <path d="M55 110 C55 85, 145 85, 145 110 L158 215 L136 218 L128 145 L125 335 L103 335 L100 225 L97 335 L75 335 L72 145 L64 218 L42 215 Z" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="sensor-tip" id="sensorTip">Alinea tu cuerpo dentro de la silueta</span>
+                  </div>
+                  <div class="countdown-badge hidden" id="countdownBadge">3</div>
+                  <div class="camera-controls">
+                    <button type="button" class="cam-icon-btn" id="switchCameraBtn" title="Cambiar cámara">🔄</button>
+                    <button type="button" class="capture-shutter" id="captureBtn" title="Tomar foto"></button>
+                    <button type="button" class="cam-timer-btn" id="timerCaptureBtn" title="Temporizador 3s">⏱ 3s</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Vista Previa de Foto del Usuario -->
+              <div class="stage-media-view hidden" id="photoPreviewWrap">
+                <img id="photoPreview" alt="Tu fotografía en el probador">
+                <div class="stage-caption-pill">Foto base cargada · Lista para probar prenda</div>
+              </div>
+
+              <!-- Vista de Resultado IA -->
+              <div class="stage-media-view hidden" id="resultStage">
+                <img id="resultImage" class="result-image" alt="Resultado de la prueba virtual">
+                <div class="stage-caption-pill accent">✦ Look generado con Stylia</div>
+              </div>
+
+              <!-- Overlay de carga IA -->
+              <div class="ai-loading-overlay hidden" id="aiLoadingOverlay">
+                <div class="ai-spinner"></div>
+                <b>Sintetizando prenda sobre tu foto...</b>
+                <span>Ajustando caída, pliegues e iluminación</span>
+              </div>
+
+              <canvas id="captureCanvas" class="hidden"></canvas>
+            </div>
+
+            <!-- PERCHERO FLOTANTE INFERIOR ESTILO MINIMALISTA ("On a hanger") -->
+            <div class="hanger-dock">
+              <div class="hanger-header">
+                <h3>On a hanger</h3>
+                <div class="hanger-header-actions">
+                  <div class="hanger-search-wrap hidden" id="hangerSearchWrap">
+                    <input type="search" id="garmentSearchInput" placeholder="Buscar prenda..." aria-label="Buscar prenda">
+                  </div>
+                  <div class="category-tabs" id="categoryTabs">
+                    <button type="button" class="category active" data-category="Todos">Todos</button>
+                    <button type="button" class="category" data-category="Vestidos">Vestidos</button>
+                    <button type="button" class="category" data-category="Tops">Tops</button>
+                    <button type="button" class="category" data-category="Abrigos">Abrigos</button>
+                    <button type="button" class="category" data-category="Pantalones">Pantalones</button>
+                  </div>
+                  <button type="button" class="hanger-search-btn" id="toggleHangerSearch" title="Buscar prenda" aria-label="Buscar prenda">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="hanger-carousel-row">
+                <button type="button" class="hanger-arrow-btn" id="hangerPrevBtn" aria-label="Anterior">‹</button>
+
+                <div class="hanger-strip" id="hangerStrip">
+                  <!-- Tarjeta minimalista para subir prenda propia -->
+                  <label class="hanger-upload-tile" for="garmentInput" id="garmentUploadCard" title="Subir foto de tu propia ropa">
+                    <input type="file" id="garmentInput" accept="image/png,image/jpeg,image/webp">
+                    <span class="upload-tile-plus">＋</span>
+                    <small>Subir ropa</small>
+                  </label>
+
+                  <!-- Carrusel horizontal de prendas limpias -->
+                  <div class="garment-grid" id="garmentGrid"></div>
+                </div>
+
+                <button type="button" class="hanger-arrow-btn" id="hangerNextBtn" aria-label="Siguiente">›</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: INSPECTOR DE PRENDA Y PARÁMETROS ("You are wearing") -->
+          <aside class="studio-inspector">
+            <!-- Bloque 1: Parámetros de ajuste -->
+            <div class="inspector-card">
+              <div class="inspector-card-head">
+                <h4>Parámetros de ajuste</h4>
+                <span class="tag-optional">Opcional</span>
+              </div>
+              <div class="params-grid">
+                <label class="param-box">
+                  <span>Talla</span>
+                  <select id="fitSize">
+                    <option value="S">S · Slim</option>
+                    <option value="M" selected>M · Regular</option>
+                    <option value="L">L · Relaxed</option>
+                    <option value="XL">XL · Oversize</option>
+                  </select>
+                </label>
+                <label class="param-box">
+                  <span>Tipo de corte</span>
+                  <select id="fitCut">
+                    <option value="natural" selected>Ajuste natural</option>
+                    <option value="entallado">Entallado</option>
+                    <option value="holgado">Holgado / Street</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <!-- Bloque 2: Prenda seleccionada ("You are wearing") -->
+            <div class="inspector-card wearing-card">
+              <div class="inspector-card-head">
+                <h4>Prenda seleccionada</h4>
+                <span class="status-pill" id="garmentSourceBadge">Sin elegir</span>
+              </div>
+
+              <div class="wearing-empty" id="wearingEmpty">
+                <div class="empty-hanger">✦</div>
+                <b>Ninguna prenda en el probador</b>
+                <p>Elige una prenda del perchero inferior o sube una foto de tu ropa para combinarla con tu foto.</p>
+              </div>
+
+              <div class="wearing-active hidden" id="wearingActive">
+                <div class="wearing-thumb-wrap">
+                  <img id="selectedGarmentThumb" alt="Prenda seleccionada">
+                  <button type="button" class="remove-garment-btn" id="removeCustomGarment" title="Quitar prenda">×</button>
+                </div>
+                <div class="wearing-meta">
+                  <span class="wearing-cat" id="selectedGarmentCat">CATÁLOGO</span>
+                  <b id="selectedGarmentName">Nombre de prenda</b>
+                  <span class="wearing-price" id="selectedGarmentPrice">S/ 0.00</span>
+                </div>
+              </div>
+
+              <!-- Acceso directo rápido para subir prenda propia desde el panel -->
+              <button type="button" class="btn-upload-garment-alt" id="triggerGarmentUploadBtn">
+                <span>↑</span> Subir foto de mi propia ropa
+              </button>
+            </div>
+
+            <!-- Bloque 3: Acción principal IA -->
+            <div class="inspector-card action-card">
+              <div class="checklist">
+                <div class="check-item" id="checkPhoto">
+                  <span class="check-dot">1</span>
+                  <span>Tu fotografía base</span>
+                </div>
+                <div class="check-item" id="checkGarment">
+                  <span class="check-dot">2</span>
+                  <span>Prenda elegida o subida</span>
+                </div>
+              </div>
+
+              <button type="button" class="button primary full-width" id="tryButton" disabled>
+                ✦ Generar Prueba Virtual
+              </button>
+              <button type="button" class="button secondary full-width" id="downloadButton" disabled>
+                ↓ Descargar Look HD
+              </button>
+
+              <p class="status-message" id="statusMessage" role="status">
+                Sube tu fotografía y selecciona o sube una prenda para comenzar.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="catalogo">
+      <div class="section-heading split-heading">
+        <div>
+          <span class="eyebrow">CURATED DROPS</span>
+          <h2>Explora tu próximo <span class="gradient-text">look</span></h2>
+        </div>
+        <p>Filtra el perchero del probador directamente por estilo y temporada.</p>
+      </div>
+      <div class="style-cards">
+        <article class="style-card">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Estilo casual">
+          <div class="style-card-overlay">
+            <span>01 / EVERYDAY</span>
+            <h3>Casual</h3>
+            <a href="#probador" data-filter="Tops">Probar en cabina ↗</a>
+          </div>
+        </article>
+        <article class="style-card">
+          <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85" alt="Estilo elegante">
+          <div class="style-card-overlay">
+            <span>02 / EVENING</span>
+            <h3>Elegante</h3>
+            <a href="#probador" data-filter="Vestidos">Probar en cabina ↗</a>
+          </div>
+        </article>
+        <article class="style-card">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85" alt="Estilo urbano">
+          <div class="style-card-overlay">
+            <span>03 / STREETWEAR</span>
+            <h3>Urbano</h3>
+            <a href="#probador" data-filter="Abrigos">Probar en cabina ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="how-section" id="como-funciona">
+      <div class="section-heading">
+        <span class="eyebrow">WORKFLOW</span>
+        <h2>¿Cómo funciona <span class="gradient-text">Stylia?</span></h2>
+      </div>
+      <div class="steps">
+        <article>
+          <span>01</span>
+          <div class="step-icon">👤</div>
+          <h3>Coloca tu foto</h3>
+          <p>Arrastra una imagen desde tu computadora o usa la cámara en vivo con guía corporal.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <div class="step-icon">🧥</div>
+          <h3>Elige o sube ropa</h3>
+          <p>Selecciona prendas del perchero digital o carga una foto de cualquier prenda tuya.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <div class="step-icon">✦</div>
+          <h3>Síntesis con IA</h3>
+          <p>Nuestro motor adapta la prenda respetando tu postura, proporciones e iluminación.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <div class="step-icon">↓</div>
+          <h3>Descarga y comparte</h3>
+          <p>Alterna entre tu foto original y el resultado IA, y guarda tu outfit favorito.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div>
+        <span class="eyebrow">NEXT-GEN FASHION TECH</span>
+        <h2>La moda evoluciona.<br><span class="gradient-text">Tu probador también.</span></h2>
+      </div>
+      <a class="button primary" href="#probador">Iniciar prueba ahora →</a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#inicio">
+      <span class="brand-badge">✦</span>
+      <span><b>Stylia</b><small>AI Fitting Room</small></span>
+    </a>
+    <span>© 2026 Stylia · Probador Virtual Híbrido con Inteligencia Artificial.</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
