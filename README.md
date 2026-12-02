@@ -1,4 +1,4 @@
-# VestiIA — Probador virtual híbrido (Cámara Sensor + Subir Foto)
+# Stylia — Probador virtual híbrido (Cámara Sensor + Subir Foto)
 
 Proyecto completo de sitio web responsive con catálogo, modo híbrido para capturar foto en vivo con silueta guía tipo sensor o subir fotografía desde el equipo, e integración preparada para IA Virtual Try-On.
 

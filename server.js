@@ -98,5 +98,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`VestiIA funcionando en http://localhost:${PORT}`);
+  console.log(`Stylia funcionando en http://localhost:${PORT}`);
 });
