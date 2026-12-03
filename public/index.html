@@ -3,76 +3,148 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Stylia — Probador virtual con IA y clóset interactivo. Sube tu foto, desliza el perchero digital o sube tu propia ropa.">
-  <title>Stylia | AI Fitting Room & Interactive Closet</title>
+  <meta name="description" content="Stylia — Probador virtual con IA y carrusel de clóset interactivo realista. Sube tu foto y prueba prendas colgadas en silueta real.">
+  <title>Stylia | AI Fitting Room & Interactive Wardrobe 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Iluminación dinámica interactiva que sigue el cursor -->
+  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
   <div class="ambient-glow glow-1" aria-hidden="true"></div>
   <div class="ambient-glow glow-2" aria-hidden="true"></div>
   <div class="grid-overlay" aria-hidden="true"></div>
 
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <a class="brand" href="#inicio" aria-label="Stylia inicio">
       <span class="brand-badge">✦</span>
-      <span><b>Stylia</b><small>AI FITTING ROOM</small></span>
+      <span><b>Stylia</b><small>AI FITTING ROOM · 2026</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
     <nav id="nav">
       <a href="#inicio" class="active">Inicio</a>
       <a href="#probador">Probador IA</a>
-      <a href="#catalogo">Colecciones</a>
+      <a href="#closet-showcase">Clóset 3D</a>
       <a href="#como-funciona">Tecnología</a>
     </nav>
     <a class="nav-cta" href="#probador">Entrar al Fitting Room <span>↗</span></a>
   </header>
 
   <main>
-    <section class="hero" id="inicio">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="pulse-dot"></span> AI FITTING ROOM · V2.0</span>
-        <h1>Rule Your Style.<br><span class="gradient-text">Try Before You Wear.</span></h1>
-        <p>Experimenta una cabina de prueba virtual de última generación. Sube tu foto o usa tu cámara, desliza el clóset interactivo con perchas o sube tu propia ropa para visualizar el calce con IA.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#probador">Abrir Fitting Room <span>→</span></a>
-          <a class="button ghost" href="#como-funciona">Ver flujo IA</a>
+    <!-- PORTADA EDITORIAL LIBRE SIN MARCO CUADRADO (ESTILO PORTAL LUMINOSO 2026) -->
+    <section class="portal-hero" id="inicio">
+      <div class="portal-atmosphere" aria-hidden="true">
+        <div class="portal-horizon-floor"></div>
+        <div class="portal-mist"></div>
+      </div>
+
+      <div class="portal-stage" id="portalStage">
+        <!-- Texto gigante trasero para profundidad 3D -->
+        <h1 class="portal-display-title back-layer" aria-label="STYLIA">
+          <span>S</span><span>T</span><span>Y</span><span>L</span><span>I</span><span>A</span>
+        </h1>
+
+        <!-- Aro de luz futurista detrás y alrededor de la modelo -->
+        <div class="portal-ring-wrapper" id="portalRingParallax" aria-hidden="true">
+          <div class="portal-light-ring"></div>
+          <div class="portal-light-ring-secondary"></div>
         </div>
-        <div class="hero-metrics">
-          <div class="metric-pill"><b>01</b><span>Foto o Cámara</span></div>
-          <div class="metric-pill"><b>02</b><span>Clóset + Tu Ropa</span></div>
-          <div class="metric-pill"><b>03</b><span>Render IA Instantáneo</span></div>
+
+        <!-- Modelo recortada libremente sin fondo cuadrado -->
+        <div class="portal-model-figure" id="portalModelParallax">
+          <img src="assets/hero-model-cutout.png" alt="Modelo Y2K Editorial Stylia 2026">
+          <div class="model-floor-shadow" aria-hidden="true"></div>
+        </div>
+
+        <!-- Capa frontal sutil de tipografía translucida para efecto de inmersión -->
+        <div class="portal-display-title front-layer" aria-hidden="true">
+          <span>S</span><span>T</span><span>Y</span><span>L</span><span>I</span><span>A</span>
+        </div>
+
+        <!-- Bloque editorial izquierdo flotante -->
+        <div class="portal-editorial-copy">
+          <span class="eyebrow"><span class="pulse-dot"></span> AI FITTING ROOM · COLLECTION 2026</span>
+          <p class="portal-tagline">
+            DESCUBRE LA NUEVA GENERACIÓN DE MODA VIRTUAL.<br>
+            PRUEBA PRENDAS REALES SOBRE TU SILUETA EN SEGUNDOS.
+          </p>
+          <div class="portal-cta-row">
+            <a class="portal-link-cta" href="#probador">
+              <span>PROBAR PRENDAS AHORA</span>
+              <span class="arrow-circle">→</span>
+            </a>
+            <a class="portal-ghost-link" href="#closet-showcase">Explorar Clóset 3D</a>
+          </div>
+        </div>
+
+        <!-- Etiqueta flotante derecha -->
+        <div class="portal-floating-tag" aria-hidden="true">
+          <span class="tag-dot"></span>
+          <div>
+            <small>Y2K TINTED DENIM</small>
+            <b>SILUETA LIBRE · IA HD</b>
+          </div>
         </div>
       </div>
 
-      <div class="hero-visual">
-        <div class="glass-card hero-showcase">
-          <div class="showcase-header">
-            <span class="badge-live">● AI READY</span>
-            <span class="mono-tag">TRY-ON ENGINE</span>
-          </div>
-          <div class="hero-photo">
-            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85" alt="Modelo editorial Stylia">
-          </div>
-          <div class="showcase-footer">
-            <div>
-              <b>Editorial Fit Preview</b>
-              <small>Silueta + Textura adaptativa</small>
-            </div>
-            <span class="pill-accent">✦ 300 DPI</span>
-          </div>
+      <!-- Barra inferior minimalista tipo HUD 2026 -->
+      <div class="portal-hud-bar">
+        <div class="hud-stat">
+          <b>01 · AI FIT</b>
+          <span>CALIBRACIÓN REAL DE SILUETA</span>
         </div>
+        <div class="hud-divider"></div>
+        <div class="hud-stat">
+          <b>360° 3D</b>
+          <span>CLÓSET INTERACTIVO GIRATORIO</span>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-stat">
+          <b>HD RENDER</b>
+          <span>SÍNTESIS TEXTIL INSTANTÁNEA</span>
+        </div>
+        <div class="hud-divider"></div>
+        <a class="hud-play-btn" href="#closet-showcase">
+          <span class="hud-play-icon">▶</span>
+          <span>VER CLÓSET EN VIVO</span>
+        </a>
       </div>
     </section>
 
-    <!-- AI FITTING ROOM WORKSPACE -->
-    <section class="section fitting-room-section" id="probador">
+    <!-- CINTA DINÁMICA DE TENDENCIAS 2026 -->
+    <div class="kinetic-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>✦ STYLIA AI FITTING ROOM 2026</span>
+        <span>•</span>
+        <span>CARRUSEL DE CLÓSET INTERACTIVO 3D</span>
+        <span>•</span>
+        <span>PRUEBA VIRTUAL CON SILUETA REAL</span>
+        <span>•</span>
+        <span>Y2K &amp; EDITORIAL COLLECTION</span>
+        <span>•</span>
+        <span>SÍNTESIS DE TEXTURAS CON IA</span>
+        <span>•</span>
+        <span>✦ STYLIA AI FITTING ROOM 2026</span>
+        <span>•</span>
+        <span>CARRUSEL DE CLÓSET INTERACTIVO 3D</span>
+        <span>•</span>
+        <span>PRUEBA VIRTUAL CON SILUETA REAL</span>
+        <span>•</span>
+        <span>Y2K &amp; EDITORIAL COLLECTION</span>
+        <span>•</span>
+        <span>SÍNTESIS DE TEXTURAS CON IA</span>
+        <span>•</span>
+      </div>
+    </div>
+
+    <!-- BLOQUE 1: CABINA DE PRUEBA (FOTO DE LA PERSONA + INSPECTOR) -->
+    <section class="section fitting-room-section reveal-up" id="probador">
       <div class="section-heading">
         <span class="eyebrow">INTERACTIVE STUDIO</span>
         <h2>AI Fitting <span class="gradient-text">Room</span></h2>
-        <p>Coloca tu fotografía en el lienzo central y desliza el clóset interactivo para elegir o subir tu prenda.</p>
+        <p>Sube tu fotografía en la cabina y selecciona o arrastra una prenda desde el carrusel inferior.</p>
       </div>
 
       <div class="studio-shell">
@@ -90,9 +162,9 @@
         </div>
 
         <div class="studio-grid">
-          <!-- COLUMNA IZQUIERDA: LIENZO + CLÓSET INTERACTIVO -->
+          <!-- ESCENARIO CENTRAL DE LA PERSONA -->
           <div class="studio-main-stage">
-            <div class="canvas-stage-wrapper">
+            <div class="canvas-stage-wrapper" id="personDropTarget">
               <div class="stage-floating-tools">
                 <button type="button" class="tool-chip active" id="viewInputBtn" title="Ver tu foto base">👤 Mi Foto</button>
                 <button type="button" class="tool-chip" id="viewResultBtn" disabled title="Ver resultado IA">✦ Resultado IA</button>
@@ -140,10 +212,17 @@
                 </div>
               </div>
 
-              <!-- Vista Previa de Foto del Usuario -->
+              <!-- Vista Previa de Foto del Usuario + Silueta flotante de prenda elegida -->
               <div class="stage-media-view hidden" id="photoPreviewWrap">
                 <img id="photoPreview" alt="Tu fotografía en el probador">
-                <div class="stage-caption-pill">Foto base cargada · Elige una prenda del clóset</div>
+                <div class="applied-garment-badge hidden" id="appliedGarmentBadge">
+                  <img id="appliedGarmentMini" alt="Prenda lista">
+                  <div>
+                    <small>PRENDA LISTA PARA PROBAR</small>
+                    <b id="appliedGarmentTitle">Vestido Champagne</b>
+                  </div>
+                </div>
+                <div class="stage-caption-pill">Foto cargada · Selecciona o suelta aquí una prenda del carrusel</div>
               </div>
 
               <!-- Vista de Resultado IA -->
@@ -160,63 +239,6 @@
               </div>
 
               <canvas id="captureCanvas" class="hidden"></canvas>
-            </div>
-
-            <!-- CLÓSET INTERACTIVO CON BARRA METÁLICA Y GANCHOS -->
-            <div class="hanger-dock closet-rack-dock">
-              <div class="hanger-header">
-                <div class="closet-title-wrap">
-                  <h3>Virtual Closet</h3>
-                  <span class="closet-hint">Desliza el perchero y elige una prenda</span>
-                </div>
-                <div class="hanger-header-actions">
-                  <div class="hanger-search-wrap hidden" id="hangerSearchWrap">
-                    <input type="search" id="garmentSearchInput" placeholder="Buscar prenda..." aria-label="Buscar prenda">
-                  </div>
-                  <div class="category-tabs" id="categoryTabs">
-                    <button type="button" class="category active" data-category="Todos">Todos</button>
-                    <button type="button" class="category" data-category="Vestidos">Vestidos</button>
-                    <button type="button" class="category" data-category="Tops">Tops</button>
-                    <button type="button" class="category" data-category="Abrigos">Abrigos</button>
-                    <button type="button" class="category" data-category="Pantalones">Pantalones</button>
-                  </div>
-                  <button type="button" class="hanger-search-btn" id="toggleHangerSearch" title="Buscar prenda" aria-label="Buscar prenda">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="11" cy="11" r="8"></circle>
-                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <div class="closet-stage">
-                <!-- Barra cromada del clóset -->
-                <div class="closet-rod" aria-hidden="true">
-                  <span class="rod-bracket left"></span>
-                  <span class="rod-bracket right"></span>
-                </div>
-
-                <div class="hanger-carousel-row">
-                  <button type="button" class="hanger-arrow-btn" id="hangerPrevBtn" aria-label="Deslizar clóset a la izquierda">‹</button>
-
-                  <div class="hanger-strip closet-rail" id="hangerStrip">
-                    <!-- Gancho inicial para colgar ropa propia -->
-                    <label class="hanger-item hanger-upload-tile" for="garmentInput" id="garmentUploadCard" title="Colgar foto de tu propia ropa">
-                      <span class="hanger-hook" aria-hidden="true"></span>
-                      <div class="hanger-body upload-body">
-                        <input type="file" id="garmentInput" accept="image/png,image/jpeg,image/webp">
-                        <span class="upload-tile-plus">＋</span>
-                        <small>Subir ropa</small>
-                      </div>
-                    </label>
-
-                    <!-- Prendas colgadas en el clóset -->
-                    <div class="garment-grid closet-items" id="garmentGrid"></div>
-                  </div>
-
-                  <button type="button" class="hanger-arrow-btn" id="hangerNextBtn" aria-label="Deslizar clóset a la derecha">›</button>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -257,7 +279,7 @@
               <div class="wearing-empty" id="wearingEmpty">
                 <div class="empty-hanger">✦</div>
                 <b>Ninguna prenda en el probador</b>
-                <p>Haz clic en una prenda colgada del clóset o sube una foto de tu ropa para probarla.</p>
+                <p>Elige una prenda colgada en el carrusel de abajo o sube una foto de tu ropa.</p>
               </div>
 
               <div class="wearing-active hidden" id="wearingActive">
@@ -266,7 +288,7 @@
                   <button type="button" class="remove-garment-btn" id="removeCustomGarment" title="Quitar prenda">×</button>
                 </div>
                 <div class="wearing-meta">
-                  <span class="wearing-cat" id="selectedGarmentCat">CATÁLOGO</span>
+                  <span class="wearing-cat" id="selectedGarmentCat">CLÓSET</span>
                   <b id="selectedGarmentName">Nombre de prenda</b>
                   <span class="wearing-price" id="selectedGarmentPrice">S/ 0.00</span>
                 </div>
@@ -297,75 +319,114 @@
               </button>
 
               <p class="status-message" id="statusMessage" role="status">
-                Sube tu fotografía y selecciona una prenda del clóset para comenzar.
+                Sube tu fotografía y haz clic en una prenda del carrusel inferior.
               </p>
             </div>
           </aside>
         </div>
       </div>
-    </section>
 
-    <section class="section catalog-section" id="catalogo">
-      <div class="section-heading split-heading">
-        <div>
-          <span class="eyebrow">CURATED DROPS</span>
-          <h2>Explora tu próximo <span class="gradient-text">look</span></h2>
+      <!-- BLOQUE 2: CARRUSEL DE CLÓSET REALISTA CON TUBO CROMADO, GANCHOS DE MADERA Y VOLTEO 3D AL SELECCIONAR -->
+      <div class="standalone-closet-section reveal-up" id="closet-showcase">
+        <div class="closet-showcase-header">
+          <div class="closet-showcase-title">
+            <span class="eyebrow">BOUTIQUE CAROUSEL · SILUETA REAL</span>
+            <h3>Virtual <span class="gradient-text">Closet</span></h3>
+            <p>La ropa avanza continuamente sobre el tubo metálico. Haz clic en una prenda para voltearla en 3D y seleccionarla.</p>
+          </div>
+
+          <div class="closet-toolbar">
+            <div class="category-tabs" id="categoryTabs">
+              <button type="button" class="category active" data-category="Todos">Todos</button>
+              <button type="button" class="category" data-category="Vestidos">Vestidos</button>
+              <button type="button" class="category" data-category="Tops">Tops</button>
+              <button type="button" class="category" data-category="Faldas">Faldas</button>
+            </div>
+
+            <div class="closet-controls-right">
+              <div class="hanger-search-wrap hidden" id="hangerSearchWrap">
+                <input type="search" id="garmentSearchInput" placeholder="Buscar prenda..." aria-label="Buscar prenda">
+              </div>
+              <button type="button" class="closet-icon-pill" id="toggleHangerSearch" title="Buscar prenda" aria-label="Buscar prenda">
+                🔍
+              </button>
+              <button type="button" class="closet-icon-pill active" id="toggleAutoPlayBtn" title="Pausar o reanudar avance">
+                ❚❚ Avanzando
+              </button>
+              <label class="closet-upload-pill" for="garmentInput" id="garmentUploadCard" title="Subir foto de tu propia ropa">
+                <input type="file" id="garmentInput" accept="image/png,image/jpeg,image/webp">
+                <span>＋ Subir mi prenda</span>
+              </label>
+            </div>
+          </div>
         </div>
-        <p>Filtra el clóset del probador directamente por estilo y temporada.</p>
-      </div>
-      <div class="style-cards">
-        <article class="style-card">
-          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Estilo casual">
-          <div class="style-card-overlay">
-            <span>01 / EVERYDAY</span>
-            <h3>Casual</h3>
-            <a href="#probador" data-filter="Tops">Probar en cabina ↗</a>
+
+        <!-- Escenario Boutique Realista -->
+        <div class="boutique-closet-stage" id="boutiqueClosetStage">
+          <!-- Tubo metálico cromado horizontal con soportes laterales reales -->
+          <div class="chrome-rack-system" aria-hidden="true">
+            <div class="rack-wall-bracket left">
+              <span class="bracket-screw top"></span>
+              <span class="bracket-collar"></span>
+              <span class="bracket-screw bottom"></span>
+            </div>
+            <div class="chrome-metal-tube"></div>
+            <div class="rack-wall-bracket right">
+              <span class="bracket-screw top"></span>
+              <span class="bracket-collar"></span>
+              <span class="bracket-screw bottom"></span>
+            </div>
           </div>
-        </article>
-        <article class="style-card">
-          <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85" alt="Estilo elegante">
-          <div class="style-card-overlay">
-            <span>02 / EVENING</span>
-            <h3>Elegante</h3>
-            <a href="#probador" data-filter="Vestidos">Probar en cabina ↗</a>
+
+          <button type="button" class="boutique-arrow left" id="hangerPrevBtn" aria-label="Retroceder carrusel">‹</button>
+
+          <div class="boutique-track-viewport" id="hangerStrip">
+            <div class="boutique-garment-track" id="garmentGrid"></div>
           </div>
-        </article>
-        <article class="style-card">
-          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85" alt="Estilo urbano">
-          <div class="style-card-overlay">
-            <span>03 / STREETWEAR</span>
-            <h3>Urbano</h3>
-            <a href="#probador" data-filter="Abrigos">Probar en cabina ↗</a>
+
+          <button type="button" class="boutique-arrow right" id="hangerNextBtn" aria-label="Avanzar carrusel">›</button>
+
+          <!-- Indicador de progreso/posición del carrusel -->
+          <div class="carousel-dots" id="carouselDots" aria-label="Posición del carrusel"></div>
+
+          <!-- Barra inferior de estado y acción rápida -->
+          <div class="boutique-closet-footer">
+            <span class="selected-spotlight-text" id="closetSpotlightText">
+              Carrusel en movimiento · Haz clic en cualquier prenda para voltearla y colocarla en tu foto
+            </span>
+            <button type="button" class="button primary small-btn" id="applySelectedToPhotoBtn" disabled>
+              Colocar prenda en mi foto ↑
+            </button>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <section class="how-section" id="como-funciona">
+    <section class="how-section reveal-up" id="como-funciona">
       <div class="section-heading">
-        <span class="eyebrow">WORKFLOW</span>
+        <span class="eyebrow">WORKFLOW · 2026</span>
         <h2>¿Cómo funciona <span class="gradient-text">Stylia?</span></h2>
       </div>
       <div class="steps">
-        <article>
+        <article class="bento-card">
           <span>01</span>
           <div class="step-icon">👤</div>
           <h3>Coloca tu foto</h3>
           <p>Arrastra una imagen desde tu computadora o usa la cámara en vivo con guía corporal.</p>
         </article>
-        <article>
+        <article class="bento-card">
           <span>02</span>
           <div class="step-icon">🧥</div>
-          <h3>Desliza el clóset</h3>
-          <p>Recorre las perchas interactivas o cuelga una foto de cualquier prenda tuya.</p>
+          <h3>Elige en el carrusel</h3>
+          <p>Mira avanzar las prendas colgadas en el tubo metálico; al hacer clic se voltean y se cargan en tu foto.</p>
         </article>
-        <article>
+        <article class="bento-card">
           <span>03</span>
           <div class="step-icon">✦</div>
           <h3>Síntesis con IA</h3>
           <p>Nuestro motor adapta la prenda respetando tu postura, proporciones e iluminación.</p>
         </article>
-        <article>
+        <article class="bento-card">
           <span>04</span>
           <div class="step-icon">↓</div>
           <h3>Descarga y comparte</h3>
@@ -374,7 +435,7 @@
       </div>
     </section>
 
-    <section class="final-cta">
+    <section class="final-cta reveal-up">
       <div>
         <span class="eyebrow">NEXT-GEN FASHION TECH</span>
         <h2>La moda evoluciona.<br><span class="gradient-text">Tu probador también.</span></h2>
