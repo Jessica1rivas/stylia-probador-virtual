@@ -24,6 +24,9 @@ const viewInputBtn = document.getElementById("viewInputBtn");
 const viewResultBtn = document.getElementById("viewResultBtn");
 const retakePhotoBtn = document.getElementById("retakePhotoBtn");
 
+const fitSizeSelect = document.getElementById("fitSize");
+const fitCutSelect = document.getElementById("fitCut");
+
 const tryButton = document.getElementById("tryButton");
 const downloadButton = document.getElementById("downloadButton");
 const statusMessage = document.getElementById("statusMessage");
@@ -63,7 +66,7 @@ let currentResultUrl = null;
 let customGarmentObjectUrl = null;
 let mediaStream = null;
 let currentFacingMode = "user";
-let activeSourceMode = "upload"; // Inicia listo para subir foto
+let activeSourceMode = "upload";
 
 function switchSourceMode(mode) {
   activeSourceMode = mode;
@@ -175,7 +178,7 @@ function renderGarments(category = activeCategory, searchQuery = activeSearchQue
 }
 renderGarments();
 
-// Controles del carrusel "On a hanger" (flechas ‹ › y buscador)
+// Controles del carrusel "On a hanger"
 const hangerStrip = document.getElementById("hangerStrip");
 const hangerPrevBtn = document.getElementById("hangerPrevBtn");
 const hangerNextBtn = document.getElementById("hangerNextBtn");
@@ -257,7 +260,6 @@ document.getElementById("categoryTabs").addEventListener("click", event => {
   renderGarments(button.dataset.category, activeSearchQuery);
 });
 
-// Enlaces rápidos desde las tarjetas de estilo
 document.querySelectorAll("[data-filter]").forEach(link => {
   link.addEventListener("click", () => {
     const cat = link.dataset.filter;
@@ -381,6 +383,7 @@ retakePhotoBtn.addEventListener("click", () => {
   personInput.value = "";
   currentResultUrl = null;
   viewResultBtn.disabled = true;
+  downloadButton.disabled = true;
   retakePhotoBtn.classList.add("hidden");
   photoPreviewWrap.classList.add("hidden");
   resultStage.classList.add("hidden");
@@ -394,13 +397,13 @@ retakePhotoBtn.addEventListener("click", () => {
   }
 });
 
-// --- EJECUCIÓN TRY-ON ---
+// --- EJECUCIÓN TRY-ON CON HUGGING FACE ---
 tryButton.addEventListener("click", async () => {
   if (!personFile || !selectedGarment) return;
   tryButton.disabled = true;
-  tryButton.textContent = "Generando...";
+  tryButton.textContent = "Generando con IA...";
   aiLoadingOverlay.classList.remove("hidden");
-  statusMessage.textContent = "Procesando prueba virtual con IA...";
+  statusMessage.textContent = "Conectando con Hugging Face IA (puede tardar 15-40 segundos)...";
 
   try {
     let garmentFile;
@@ -416,6 +419,10 @@ tryButton.addEventListener("click", async () => {
     const form = new FormData();
     form.append("person", personFile);
     form.append("garment", garmentFile);
+    form.append("garmentName", selectedGarment.name || "");
+    form.append("garmentCategory", selectedGarment.category || "");
+    form.append("fitSize", fitSizeSelect?.value || "M");
+    form.append("fitCut", fitCutSelect?.value || "natural");
 
     const response = await fetch("/api/try-on", { method: "POST", body: form });
     const data = await response.json();
@@ -426,7 +433,7 @@ tryButton.addEventListener("click", async () => {
     viewResultBtn.disabled = false;
     downloadButton.disabled = false;
     showStageView("result");
-    statusMessage.textContent = "¡Tu nuevo look está listo!";
+    statusMessage.textContent = "¡Tu nuevo look con IA está listo!";
   } catch (error) {
     statusMessage.textContent = error.message;
   } finally {
@@ -439,9 +446,16 @@ tryButton.addEventListener("click", async () => {
 downloadButton.addEventListener("click", async () => {
   if (!currentResultUrl) return;
   try {
+    const link = document.createElement("a");
+    if (currentResultUrl.startsWith("data:")) {
+      link.href = currentResultUrl;
+      link.download = "stylia-look-ia.png";
+      link.click();
+      return;
+    }
+
     const response = await fetch(currentResultUrl);
     const blob = await response.blob();
-    const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     link.download = "stylia-look-ia.png";
     link.click();
