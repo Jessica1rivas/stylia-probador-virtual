@@ -127,15 +127,48 @@ function updateInspector() {
   wearingEmpty.classList.add("hidden");
   wearingActive.classList.remove("hidden");
   selectedGarmentThumb.src = selectedGarment.image;
-  selectedGarmentCat.textContent = selectedGarment.file ? "PRENDA SUBIDA POR TI" : selectedGarment.category.toUpperCase();
+  selectedGarmentCat.textContent = selectedGarment.file ? "PRENDA COLGADA POR TI" : selectedGarment.category.toUpperCase();
   selectedGarmentName.textContent = selectedGarment.name;
   selectedGarmentPrice.textContent = selectedGarment.price;
-  garmentSourceBadge.textContent = selectedGarment.file ? "Foto propia" : "Catálogo web";
+  garmentSourceBadge.textContent = selectedGarment.file ? "Foto propia" : "Clóset web";
   garmentSourceBadge.classList.add("ready");
 }
 
 let activeCategory = "Todos";
 let activeSearchQuery = "";
+
+const hangerStrip = document.getElementById("hangerStrip");
+const hangerPrevBtn = document.getElementById("hangerPrevBtn");
+const hangerNextBtn = document.getElementById("hangerNextBtn");
+const toggleHangerSearch = document.getElementById("toggleHangerSearch");
+const hangerSearchWrap = document.getElementById("hangerSearchWrap");
+const garmentSearchInput = document.getElementById("garmentSearchInput");
+
+function centerClosetCard(cardElement) {
+  if (!hangerStrip || !cardElement) return;
+  const targetLeft = cardElement.offsetLeft - hangerStrip.clientWidth / 2 + cardElement.offsetWidth / 2;
+  hangerStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+}
+
+function updateClosetPerspective() {
+  if (!hangerStrip) return;
+  const stripRect = hangerStrip.getBoundingClientRect();
+  const centerX = stripRect.left + stripRect.width / 2;
+
+  document.querySelectorAll(".closet-items .garment-card").forEach(card => {
+    if (card.classList.contains("selected")) {
+      card.style.transform = "";
+      return;
+    }
+    const rect = card.getBoundingClientRect();
+    const cardCenter = rect.left + rect.width / 2;
+    const distance = (cardCenter - centerX) / (stripRect.width / 2);
+    const clamped = Math.max(-1.2, Math.min(1.2, distance));
+    const rotateY = clamped * -14;
+    const scale = 1 - Math.min(0.1, Math.abs(clamped) * 0.08);
+    card.style.transform = `rotateY(${rotateY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+  });
+}
 
 function renderGarments(category = activeCategory, searchQuery = activeSearchQuery) {
   activeCategory = category;
@@ -153,8 +186,12 @@ function renderGarments(category = activeCategory, searchQuery = activeSearchQue
       card.title = `${item.name} · ${item.price}`;
       card.setAttribute("aria-label", `${item.name} (${item.price})`);
       card.innerHTML = `
-        <img src="${item.image}" alt="${item.name}" loading="lazy">
-        ${selectedGarment?.id === item.id ? '<span class="selected-check">✓</span>' : ""}
+        <span class="hanger-hook" aria-hidden="true"></span>
+        <div class="garment-hanger-body">
+          <img src="${item.image}" alt="${item.name}" loading="lazy">
+          <span class="garment-tag-label">${item.name}</span>
+          ${selectedGarment?.id === item.id ? '<span class="selected-check">✓</span>' : ""}
+        </div>
       `;
       card.addEventListener("click", () => {
         if (customGarmentObjectUrl) {
@@ -169,29 +206,40 @@ function renderGarments(category = activeCategory, searchQuery = activeSearchQue
           if (chk) chk.remove();
         });
         card.classList.add("selected");
-        card.insertAdjacentHTML("beforeend", '<span class="selected-check">✓</span>');
-        statusMessage.textContent = `Prenda elegida: ${item.name}.`;
+        card.style.transform = "";
+        card.querySelector(".garment-hanger-body")?.insertAdjacentHTML("beforeend", '<span class="selected-check">✓</span>');
+        centerClosetCard(card);
+        statusMessage.textContent = `Prenda elegida del clóset: ${item.name}.`;
         updateInspector();
       });
       garmentGrid.appendChild(card);
     });
+
+  requestAnimationFrame(updateClosetPerspective);
 }
 renderGarments();
 
-// Controles del carrusel "On a hanger"
-const hangerStrip = document.getElementById("hangerStrip");
-const hangerPrevBtn = document.getElementById("hangerPrevBtn");
-const hangerNextBtn = document.getElementById("hangerNextBtn");
-const toggleHangerSearch = document.getElementById("toggleHangerSearch");
-const hangerSearchWrap = document.getElementById("hangerSearchWrap");
-const garmentSearchInput = document.getElementById("garmentSearchInput");
-
+// Deslizamiento del clóset con flechas, rueda del ratón y arrastre
 hangerPrevBtn?.addEventListener("click", () => {
-  hangerStrip.scrollBy({ left: -260, behavior: "smooth" });
+  hangerStrip.scrollBy({ left: -240, behavior: "smooth" });
 });
 hangerNextBtn?.addEventListener("click", () => {
-  hangerStrip.scrollBy({ left: 260, behavior: "smooth" });
+  hangerStrip.scrollBy({ left: 240, behavior: "smooth" });
 });
+hangerStrip?.addEventListener("scroll", () => {
+  requestAnimationFrame(updateClosetPerspective);
+});
+hangerStrip?.addEventListener(
+  "wheel",
+  event => {
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+      event.preventDefault();
+      hangerStrip.scrollLeft += event.deltaY;
+    }
+  },
+  { passive: false }
+);
+
 toggleHangerSearch?.addEventListener("click", () => {
   hangerSearchWrap.classList.toggle("hidden");
   if (!hangerSearchWrap.classList.contains("hidden")) {
@@ -233,7 +281,7 @@ function setCustomGarment(file) {
     if (chk) chk.remove();
   });
 
-  statusMessage.textContent = "Tu prenda está lista en el probador.";
+  statusMessage.textContent = "Tu prenda quedó colgada y lista en el probador.";
   updateInspector();
 }
 garmentInput.addEventListener("change", e => setCustomGarment(e.target.files[0]));
@@ -248,8 +296,9 @@ document.getElementById("removeCustomGarment").addEventListener("click", () => {
     const chk = el.querySelector(".selected-check");
     if (chk) chk.remove();
   });
-  statusMessage.textContent = "Prenda quitada. Elige otra del perchero o sube una foto.";
+  statusMessage.textContent = "Prenda quitada. Elige otra del clóset o sube una foto.";
   updateInspector();
+  updateClosetPerspective();
 });
 
 document.getElementById("categoryTabs").addEventListener("click", event => {
@@ -288,7 +337,7 @@ function setPhotoFromFile(file) {
   retakePhotoBtn.classList.remove("hidden");
   viewInputBtn.classList.add("active");
   viewResultBtn.classList.remove("active");
-  statusMessage.textContent = "Fotografía cargada. Ahora elige una prenda o sube tu ropa.";
+  statusMessage.textContent = "Fotografía cargada. Ahora elige una prenda del clóset.";
   updateInspector();
 }
 
@@ -348,7 +397,7 @@ function takeSnapshot() {
     resultStage.classList.add("hidden");
     photoPreviewWrap.classList.remove("hidden");
     retakePhotoBtn.classList.remove("hidden");
-    statusMessage.textContent = "Foto capturada. Elige o sube una prenda.";
+    statusMessage.textContent = "Foto capturada. Elige o sube una prenda del clóset.";
     updateInspector();
   }, "image/jpeg", 0.92);
 }
@@ -411,7 +460,7 @@ tryButton.addEventListener("click", async () => {
       garmentFile = selectedGarment.file;
     } else {
       const garmentResponse = await fetch(selectedGarment.image);
-      if (!garmentResponse.ok) throw new Error("No se pudo cargar la imagen de la prenda del catálogo.");
+      if (!garmentResponse.ok) throw new Error("No se pudo cargar la imagen de la prenda del clóset.");
       const garmentBlob = await garmentResponse.blob();
       garmentFile = new File([garmentBlob], `${selectedGarment.id}.jpg`, { type: garmentBlob.type || "image/jpeg" });
     }
