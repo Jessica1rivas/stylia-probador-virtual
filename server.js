@@ -6,7 +6,7 @@ const fs = require("fs");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const HF_SPACE = process.env.HF_SPACE || "yisol/IDM-VTON";
+const HF_SPACE = (process.env.HF_SPACE || "yisol/IDM-VTON").trim();
 
 const uploadDir = path.join(__dirname, "uploads");
 fs.mkdirSync(uploadDir, { recursive: true });
@@ -25,11 +25,23 @@ const upload = multer({
 app.use(express.static(path.join(__dirname, "public")));
 app.use("/uploads", express.static(uploadDir));
 
+function resolveSpaceEndpoint(spaceValue) {
+  if (spaceValue.startsWith("http://") || spaceValue.startsWith("https://")) {
+    return spaceValue;
+  }
+  const slug = spaceValue
+    .replace("/", "-")
+    .replace(/[^a-zA-Z0-9-]/g, "-")
+    .toLowerCase();
+  return `https://${slug}.hf.space`;
+}
+
 app.get("/api/health", (req, res) => {
   res.json({
     ok: true,
-    aiConfigured: Boolean(process.env.HF_TOKEN),
-    space: HF_SPACE
+    aiConfigured: Boolean((process.env.HF_TOKEN || "").trim()),
+    space: HF_SPACE,
+    endpoint: resolveSpaceEndpoint(HF_SPACE)
   });
 });
 
@@ -72,7 +84,8 @@ app.post(
       });
     }
 
-    if (!process.env.HF_TOKEN) {
+    const hfToken = (process.env.HF_TOKEN || "").trim();
+    if (!hfToken) {
       return res.status(501).json({
         error: "Falta configurar el token de Hugging Face.",
         detail: "Agrega HF_TOKEN en tu archivo .env o en Environment de Render."
@@ -95,9 +108,19 @@ app.post(
         fitCut: req.body?.fitCut
       });
 
-      const client = await Client.connect(HF_SPACE, {
-        hf_token: process.env.HF_TOKEN
-      });
+      const directEndpoint = resolveSpaceEndpoint(HF_SPACE);
+      let client;
+
+      try {
+        client = await Client.connect(directEndpoint, {
+          token: hfToken
+        });
+      } catch (directErr) {
+        console.warn("Conexión directa falló, reintentando con ID del Space:", directErr?.message);
+        client = await Client.connect(HF_SPACE, {
+          token: hfToken
+        });
+      }
 
       const prediction = await client.predict("/tryon", {
         dict: {
@@ -126,7 +149,7 @@ app.post(
       // Descargamos la imagen en el servidor y la convertimos a Data URL para evitar bloqueos CORS al mostrar o descargar
       const imageResponse = await fetch(remoteUrl, {
         headers: {
-          Authorization: `Bearer ${process.env.HF_TOKEN}`
+          Authorization: `Bearer ${hfToken}`
         }
       });
 
