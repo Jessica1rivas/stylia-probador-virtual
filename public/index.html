@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Stylia — Probador virtual con IA de alto impacto. Sube tu foto, elige prendas del perchero digital o sube tu propia ropa.">
-  <title>Stylia | AI Fitting Room & Virtual Try-On</title>
+  <meta name="description" content="Stylia — Probador virtual con IA y clóset interactivo. Sube tu foto, desliza el perchero digital o sube tu propia ropa.">
+  <title>Stylia | AI Fitting Room & Interactive Closet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -35,14 +35,14 @@
       <div class="hero-copy">
         <span class="eyebrow"><span class="pulse-dot"></span> AI FITTING ROOM · V2.0</span>
         <h1>Rule Your Style.<br><span class="gradient-text">Try Before You Wear.</span></h1>
-        <p>Experimenta una cabina de prueba virtual de última generación. Sube tu foto o usa tu cámara, selecciona prendas del perchero interactivo o sube tu propia ropa para visualizar el calce con IA.</p>
+        <p>Experimenta una cabina de prueba virtual de última generación. Sube tu foto o usa tu cámara, desliza el clóset interactivo con perchas o sube tu propia ropa para visualizar el calce con IA.</p>
         <div class="hero-actions">
           <a class="button primary" href="#probador">Abrir Fitting Room <span>→</span></a>
           <a class="button ghost" href="#como-funciona">Ver flujo IA</a>
         </div>
         <div class="hero-metrics">
           <div class="metric-pill"><b>01</b><span>Foto o Cámara</span></div>
-          <div class="metric-pill"><b>02</b><span>Perchero + Tu Ropa</span></div>
+          <div class="metric-pill"><b>02</b><span>Clóset + Tu Ropa</span></div>
           <div class="metric-pill"><b>03</b><span>Render IA Instantáneo</span></div>
         </div>
       </div>
@@ -72,11 +72,10 @@
       <div class="section-heading">
         <span class="eyebrow">INTERACTIVE STUDIO</span>
         <h2>AI Fitting <span class="gradient-text">Room</span></h2>
-        <p>Coloca tu fotografía en el lienzo central y combina prendas del perchero o sube una foto de tu ropa.</p>
+        <p>Coloca tu fotografía en el lienzo central y desliza el clóset interactivo para elegir o subir tu prenda.</p>
       </div>
 
       <div class="studio-shell">
-        <!-- Barra superior del estudio -->
         <div class="studio-topbar">
           <div class="studio-title-group">
             <span class="studio-status-dot"></span>
@@ -91,17 +90,16 @@
         </div>
 
         <div class="studio-grid">
-          <!-- COLUMNA IZQUIERDA + INFERIOR: ESCENARIO CENTRAL + PERCHERO (ON A HANGER) -->
+          <!-- COLUMNA IZQUIERDA: LIENZO + CLÓSET INTERACTIVO -->
           <div class="studio-main-stage">
             <div class="canvas-stage-wrapper">
-              <!-- Controles flotantes del lienzo -->
               <div class="stage-floating-tools">
                 <button type="button" class="tool-chip active" id="viewInputBtn" title="Ver tu foto base">👤 Mi Foto</button>
                 <button type="button" class="tool-chip" id="viewResultBtn" disabled title="Ver resultado IA">✦ Resultado IA</button>
                 <button type="button" class="tool-chip danger hidden" id="retakePhotoBtn" title="Cambiar fotografía">↻ Cambiar foto</button>
               </div>
 
-              <!-- MODO A: Subir Foto (Prioritario para equipos sin cámara) -->
+              <!-- MODO A: Subir Foto -->
               <div id="uploadModeWrap" class="stage-drop-area">
                 <label class="upload-zone" for="personInput" id="uploadZone">
                   <div class="upload-orbit">
@@ -145,7 +143,7 @@
               <!-- Vista Previa de Foto del Usuario -->
               <div class="stage-media-view hidden" id="photoPreviewWrap">
                 <img id="photoPreview" alt="Tu fotografía en el probador">
-                <div class="stage-caption-pill">Foto base cargada · Lista para probar prenda</div>
+                <div class="stage-caption-pill">Foto base cargada · Elige una prenda del clóset</div>
               </div>
 
               <!-- Vista de Resultado IA -->
@@ -164,10 +162,13 @@
               <canvas id="captureCanvas" class="hidden"></canvas>
             </div>
 
-            <!-- PERCHERO FLOTANTE INFERIOR ESTILO MINIMALISTA ("On a hanger") -->
-            <div class="hanger-dock">
+            <!-- CLÓSET INTERACTIVO CON BARRA METÁLICA Y GANCHOS -->
+            <div class="hanger-dock closet-rack-dock">
               <div class="hanger-header">
-                <h3>On a hanger</h3>
+                <div class="closet-title-wrap">
+                  <h3>Virtual Closet</h3>
+                  <span class="closet-hint">Desliza el perchero y elige una prenda</span>
+                </div>
                 <div class="hanger-header-actions">
                   <div class="hanger-search-wrap hidden" id="hangerSearchWrap">
                     <input type="search" id="garmentSearchInput" placeholder="Buscar prenda..." aria-label="Buscar prenda">
@@ -188,29 +189,39 @@
                 </div>
               </div>
 
-              <div class="hanger-carousel-row">
-                <button type="button" class="hanger-arrow-btn" id="hangerPrevBtn" aria-label="Anterior">‹</button>
-
-                <div class="hanger-strip" id="hangerStrip">
-                  <!-- Tarjeta minimalista para subir prenda propia -->
-                  <label class="hanger-upload-tile" for="garmentInput" id="garmentUploadCard" title="Subir foto de tu propia ropa">
-                    <input type="file" id="garmentInput" accept="image/png,image/jpeg,image/webp">
-                    <span class="upload-tile-plus">＋</span>
-                    <small>Subir ropa</small>
-                  </label>
-
-                  <!-- Carrusel horizontal de prendas limpias -->
-                  <div class="garment-grid" id="garmentGrid"></div>
+              <div class="closet-stage">
+                <!-- Barra cromada del clóset -->
+                <div class="closet-rod" aria-hidden="true">
+                  <span class="rod-bracket left"></span>
+                  <span class="rod-bracket right"></span>
                 </div>
 
-                <button type="button" class="hanger-arrow-btn" id="hangerNextBtn" aria-label="Siguiente">›</button>
+                <div class="hanger-carousel-row">
+                  <button type="button" class="hanger-arrow-btn" id="hangerPrevBtn" aria-label="Deslizar clóset a la izquierda">‹</button>
+
+                  <div class="hanger-strip closet-rail" id="hangerStrip">
+                    <!-- Gancho inicial para colgar ropa propia -->
+                    <label class="hanger-item hanger-upload-tile" for="garmentInput" id="garmentUploadCard" title="Colgar foto de tu propia ropa">
+                      <span class="hanger-hook" aria-hidden="true"></span>
+                      <div class="hanger-body upload-body">
+                        <input type="file" id="garmentInput" accept="image/png,image/jpeg,image/webp">
+                        <span class="upload-tile-plus">＋</span>
+                        <small>Subir ropa</small>
+                      </div>
+                    </label>
+
+                    <!-- Prendas colgadas en el clóset -->
+                    <div class="garment-grid closet-items" id="garmentGrid"></div>
+                  </div>
+
+                  <button type="button" class="hanger-arrow-btn" id="hangerNextBtn" aria-label="Deslizar clóset a la derecha">›</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- COLUMNA DERECHA: INSPECTOR DE PRENDA Y PARÁMETROS ("You are wearing") -->
+          <!-- COLUMNA DERECHA: INSPECTOR DE PRENDA Y PARÁMETROS -->
           <aside class="studio-inspector">
-            <!-- Bloque 1: Parámetros de ajuste -->
             <div class="inspector-card">
               <div class="inspector-card-head">
                 <h4>Parámetros de ajuste</h4>
@@ -237,7 +248,6 @@
               </div>
             </div>
 
-            <!-- Bloque 2: Prenda seleccionada ("You are wearing") -->
             <div class="inspector-card wearing-card">
               <div class="inspector-card-head">
                 <h4>Prenda seleccionada</h4>
@@ -247,7 +257,7 @@
               <div class="wearing-empty" id="wearingEmpty">
                 <div class="empty-hanger">✦</div>
                 <b>Ninguna prenda en el probador</b>
-                <p>Elige una prenda del perchero inferior o sube una foto de tu ropa para combinarla con tu foto.</p>
+                <p>Haz clic en una prenda colgada del clóset o sube una foto de tu ropa para probarla.</p>
               </div>
 
               <div class="wearing-active hidden" id="wearingActive">
@@ -262,13 +272,11 @@
                 </div>
               </div>
 
-              <!-- Acceso directo rápido para subir prenda propia desde el panel -->
               <button type="button" class="btn-upload-garment-alt" id="triggerGarmentUploadBtn">
-                <span>↑</span> Subir foto de mi propia ropa
+                <span>↑</span> Colgar foto de mi propia ropa
               </button>
             </div>
 
-            <!-- Bloque 3: Acción principal IA -->
             <div class="inspector-card action-card">
               <div class="checklist">
                 <div class="check-item" id="checkPhoto">
@@ -277,7 +285,7 @@
                 </div>
                 <div class="check-item" id="checkGarment">
                   <span class="check-dot">2</span>
-                  <span>Prenda elegida o subida</span>
+                  <span>Prenda elegida del clóset</span>
                 </div>
               </div>
 
@@ -289,7 +297,7 @@
               </button>
 
               <p class="status-message" id="statusMessage" role="status">
-                Sube tu fotografía y selecciona o sube una prenda para comenzar.
+                Sube tu fotografía y selecciona una prenda del clóset para comenzar.
               </p>
             </div>
           </aside>
@@ -303,7 +311,7 @@
           <span class="eyebrow">CURATED DROPS</span>
           <h2>Explora tu próximo <span class="gradient-text">look</span></h2>
         </div>
-        <p>Filtra el perchero del probador directamente por estilo y temporada.</p>
+        <p>Filtra el clóset del probador directamente por estilo y temporada.</p>
       </div>
       <div class="style-cards">
         <article class="style-card">
@@ -348,8 +356,8 @@
         <article>
           <span>02</span>
           <div class="step-icon">🧥</div>
-          <h3>Elige o sube ropa</h3>
-          <p>Selecciona prendas del perchero digital o carga una foto de cualquier prenda tuya.</p>
+          <h3>Desliza el clóset</h3>
+          <p>Recorre las perchas interactivas o cuelga una foto de cualquier prenda tuya.</p>
         </article>
         <article>
           <span>03</span>
