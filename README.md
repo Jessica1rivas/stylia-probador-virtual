@@ -9,6 +9,7 @@ Proyecto completo de sitio web responsive con catálogo, modo híbrido para capt
 ## 2. Instalar y ejecutar
 ```bash
 npm install
+npm install @gradio/client
 npm start
 ```
 Abre `http://localhost:3000`.
